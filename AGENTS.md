@@ -23,7 +23,10 @@ Entry point: `bash bootstrap.sh`.
   Startup must not download plugins or run an automatic updater.
 - `shell/`, `wezterm/` — OS-neutral settings; generic helpers require explicit targets.
   Keep private aliases, profiles, locations, and project paths out of Git.
-  WezTerm handles rendering only; leave pane/session shortcuts to tmux.
+  WezTerm handles rendering only; leave pane/session shortcuts to tmux. Its only key mapping is the
+  macOS-guarded Cmd+arrow to Home/End (`target_triple`); keep Neovim bindings terminal-independent
+  (Shift+arrows, Home/End) so another terminal needs only an equivalent mapping.
+  `shell/nvim.zsh` loads Homebrew's nvm lazily and honors `.nvmrc` on both systems.
 - `scripts/uv.sh`, `uv/uv.toml` — user uv age/build preferences; does not install uv.
 - `docs/onboarding.md`, `docs/usage.md` — setup, everyday commands, and recovery.
   Safety policy lives in shared rules/skills; installer evidence stays with its code.

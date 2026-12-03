@@ -115,6 +115,13 @@ do
   -- Enable mouse mode, can be useful for resizing splits for example!
   vim.o.mouse = 'a'
 
+  -- VSCode-style selection: Shift+arrows select, typing replaces the selection.
+  vim.o.keymodel = 'startsel,stopsel'
+  vim.o.selectmode = 'key'
+  -- Opt+Shift+arrows select by word, like Shift+arrows with Ctrl in VSCode.
+  vim.keymap.set({ 'n', 'i', 'v', 's' }, '<M-S-Left>', '<S-Left>', { remap = true })
+  vim.keymap.set({ 'n', 'i', 'v', 's' }, '<M-S-Right>', '<S-Right>', { remap = true })
+
   -- Don't show the mode, since it's already in the status line
   vim.o.showmode = false
 

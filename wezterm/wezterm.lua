@@ -13,6 +13,16 @@ local config = {
   enable_tab_bar = false,
 }
 
+-- macOS only: Cmd+arrows are not sent to terminal apps by default. Send Home/End so Cmd+Shift+Left/Right select to line start/end in Neovim. Linux keyboards have Home/End and Super belongs to the window manager.
+if wezterm.target_triple:find 'darwin' then
+  config.keys = {
+    { key = 'LeftArrow', mods = 'CMD', action = wezterm.action.SendString '\x1b[H' },
+    { key = 'RightArrow', mods = 'CMD', action = wezterm.action.SendString '\x1b[F' },
+    { key = 'LeftArrow', mods = 'CMD|SHIFT', action = wezterm.action.SendString '\x1b[1;2H' },
+    { key = 'RightArrow', mods = 'CMD|SHIFT', action = wezterm.action.SendString '\x1b[1;2F' },
+  }
+end
+
 -- Keep machine-specific preferences outside Git.
 local local_path = wezterm.home_dir .. '/.wezterm.local.lua'
 local file = io.open(local_path, 'r')
