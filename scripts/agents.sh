@@ -10,7 +10,8 @@ else
 fi
 PI_DIR="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
 SKILL_FILES=(
-  code-review/SKILL.md
+  pr-review/SKILL.md
+  pr-respond/SKILL.md
   security-review/SKILL.md
   essayist/SKILL.md
   essayist/references/writing-guide.md

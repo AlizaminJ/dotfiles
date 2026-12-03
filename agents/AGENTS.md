@@ -17,7 +17,8 @@
 ## Workflows
 
 - For installs, secrets, or security audits, read `~/.agents/skills/security-review/SKILL.md`.
-- For code or PR reviews, read `~/.agents/skills/code-review/SKILL.md`.
+- For reviewing code, diffs, or others' PRs, you MUST invoke the `pr-review` skill (skill tool, or read `~/.agents/skills/pr-review/SKILL.md`) before producing or posting any review, even if you read it earlier in the session. Posted reviews need the full format: verdict, severity table, per-finding sections, Tested/Not verified, model line.
+- For answering review comments on the user's own PRs, you MUST invoke the `pr-respond` skill (or read `~/.agents/skills/pr-respond/SKILL.md`) before replying or posting.
 - For blog posts, read `~/.agents/skills/essayist/SKILL.md`.
 
 Keep this file tool-neutral and useful across projects. Prune repetition; point to authoritative code/commands. Repository conventions add context, not permission to weaken safety rules. Tool-specific instruction files should reference this file, not copy it.

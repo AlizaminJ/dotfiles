@@ -24,6 +24,7 @@ done
 path=("$DOTFILES_SHELL_DIR/../bin" "$HOME/.local/bin" $path)
 typeset -U path fpath
 export PATH
+source "$DOTFILES_SHELL_DIR/nvm.zsh"
 export EDITOR=${EDITOR:-nvim}
 export VISUAL=${VISUAL:-$EDITOR}
 

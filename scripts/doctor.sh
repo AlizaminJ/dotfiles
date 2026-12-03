@@ -85,7 +85,7 @@ check_link() {
 check_link "$HOME/.config/nvim" "$REPO_ROOT/nvim" "Neovim config"
 check_link "$HOME/.tmux.conf" "$REPO_ROOT/tmux/tmux.conf" "tmux config"
 check_link "$HOME/.agents/AGENTS.md" "$REPO_ROOT/agents/AGENTS.md" "Shared agent instructions"
-for skill in code-review security-review essayist; do
+for skill in pr-review pr-respond security-review essayist; do
   check_link "$HOME/.agents/skills/$skill/SKILL.md" "$REPO_ROOT/agents/skills/$skill/SKILL.md" "Shared $skill skill"
 done
 check_link "$HOME/.agents/skills/essayist/references/writing-guide.md" \
