@@ -9,7 +9,7 @@
 - Dragging or double-clicking text in tmux copies it to the system clipboard through OSC 52 (paste with Cmd+V on macOS, Ctrl+Shift+V on Linux).
   `st` reloads the tmux config; `sz` restarts the shell.
 - **Alt+Shift+F** in Neovim searches the repo (live grep) on macOS and Linux. Hold left Option on macOS.
-- Selection works like VSCode in Neovim: **Shift+arrows** select by character or line, **Alt+Shift+←/→** by word (left Option on macOS), and typing replaces the selection. On macOS, **Cmd+Shift+←/→** select to line start/end; on Linux use **Shift+Home/End**.
+- Selection works like VSCode in Neovim: **Shift+arrows** select by character or line, **Alt+Shift+←/→** by word (left Option on macOS), and typing replaces the selection. **Cmd+Shift+←/→** (Super on Linux) select to line start/end; **Shift+Home/End** works everywhere.
 - **Ctrl+R** searches shell history; `z` / `zi` jump to visited directories.
 - Git shortcuts and explicit-argument helpers live in [aliases](../shell/aliases.zsh)
   and [functions](../shell/functions.zsh). Their CLIs must already be installed.
@@ -47,7 +47,7 @@ Broken shell? Open your system terminal, run `/bin/zsh -f`, and restore your `.z
 | Paste in the terminal | Cmd+V | Ctrl+Shift+V (Ctrl+V stays free for Neovim) |
 | Copy from tmux | Mouse selection, then Cmd+V anywhere | Same, through OSC 52 |
 | Select by word in Neovim | Option+Shift+←/→ (left Option) | Alt+Shift+←/→ (left Alt) |
-| Select to line start/end | Cmd+Shift+←/→ (WezTerm sends Home/End) | Shift+Home/End |
+| Select to line start/end | Cmd+Shift+←/→ (WezTerm sends Home/End) | Super+Shift+←/→ or Shift+Home/End |
 | Neovim live grep | Alt+Shift+F (left Option) | Alt+Shift+F (left Alt) |
 | GUI apps | VS Code cask; WezTerm and the font via casks | VS Code cask; WezTerm and the font from `dotfiles linux-terminal` |
 | WezTerm | Cask | AppImage, x86_64 only, needs `libfuse2` |
