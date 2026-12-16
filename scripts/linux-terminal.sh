@@ -95,7 +95,9 @@ install_font() {
   rm -rf "$FONT_DIR"
   mv "$FONT_DIR.new" "$FONT_DIR"
   echo "$tag" > "$marker"
-  command -v fc-cache >/dev/null 2>&1 && fc-cache -f "$FONT_DIR" >/dev/null 2>&1 || true
+  if command -v fc-cache >/dev/null 2>&1; then
+    fc-cache -f "$FONT_DIR" >/dev/null 2>&1 || true
+  fi
   echo "  ↪ JetBrainsMono Nerd Font $tag installed to $FONT_DIR"
 }
 
