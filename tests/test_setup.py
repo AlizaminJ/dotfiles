@@ -23,6 +23,7 @@ class SetupTest(unittest.TestCase):
         # Never discover the host's brew/uv.
         self.script.write_text((REPO / 'scripts/prerequisites.sh').read_text()
                                .replace('/opt/homebrew', str(self.prefix))
+                               .replace('/home/linuxbrew/.linuxbrew', str(self.home / 'linuxbrew'))
                                .replace('/usr/local', str(self.home / 'legacy')))
         self.env = dict(os.environ, HOME=str(self.home), TEST_TOOLS=str(self.tools),
                         TEST_PREFIX=str(self.prefix), PATH=str(self.tools) + os.pathsep + os.defpath)
