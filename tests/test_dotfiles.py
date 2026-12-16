@@ -34,7 +34,7 @@ exit "${STUB_EXIT:-0}"
 '''
         self.scripts = {
             'agents': 'agents', 'editors': 'editors', 'nvim-plugins': 'nvim-plugins', 'shell': 'shell',
-            'plugins': 'shell-plugins', 'pnpm': 'pnpm', 'uv': 'uv',
+            'plugins': 'shell-plugins', 'pnpm': 'pnpm', 'pi': 'pi', 'uv': 'uv',
             'git-ssh': 'git-ssh', 'ssh-keys': 'ssh-keys', 'macos': 'macos-defaults', 'homebrew': 'homebrew',
             'linux-terminal': 'linux-terminal', 'doctor': 'doctor',
         }

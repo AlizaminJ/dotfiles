@@ -97,7 +97,7 @@ class AgentInstructionsTest(unittest.TestCase):
             self.assertEqual(target.with_name(target.name + '.bak').read_text(), 'older private backup\n')
             self.assertEqual(target.with_name(target.name + '.bak.1').read_text(), 'previous writing instructions\n')
             self.assertFalse(target.with_name(target.name + '.bak.2').exists())
-        for name in ['pr-review', 'pr-respond', 'security-review', 'essayist']:
+        for name in ['pr-review', 'pr-respond', 'pr-create', 'security-review', 'writing-docs', 'essayist']:
             target = self.home / '.agents/skills' / name / 'SKILL.md'
             self.assertEqual(target.resolve(), REPO / 'agents/skills' / name / 'SKILL.md')
             text = target.read_text()
@@ -109,14 +109,14 @@ class AgentInstructionsTest(unittest.TestCase):
         self.assertIn('≥7-day', text)
         self.assertIn('stop and ask for an explicit exception', text)
         self.assertIn('credentials and private data out of logs', text)
-        for name in ['pr-review', 'pr-respond', 'security-review', 'essayist']:
+        for name in ['pr-review', 'pr-respond', 'pr-create', 'security-review', 'essayist']:
             self.assertIn(f'~/.agents/skills/{name}/SKILL.md', text)
 
     def test_missing_managed_skill_stops_before_installing_references(self):
         source = self.home / 'incomplete-checkout'
         (source / 'agents').mkdir(parents=True)
         (source / 'agents/AGENTS.md').write_text('fixture instructions\n')
-        for name in ['pr-review', 'pr-respond', 'security-review', 'essayist']:
+        for name in ['pr-review', 'pr-respond', 'pr-create', 'security-review', 'writing-docs', 'essayist']:
             path = source / 'agents/skills' / name / 'SKILL.md'
             path.parent.mkdir(parents=True)
             path.write_text('fixture instructions\n')

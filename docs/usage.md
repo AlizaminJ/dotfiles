@@ -20,8 +20,10 @@
   to the matching GitHub account yourself. New SSH profiles also use the macOS
   Keychain when available; existing marked SSH blocks aren't rewritten.
 - Put private overrides in `~/.zshrc.local`. `sz` starts a fresh shell; `cz` edits that file.
-- `dotfiles agents` links shared rules (Pi, Claude, Copilot) plus `pr-review`, `pr-respond`, `security-review`, and
-  `essayist`; Pi's `/reload` refreshes them. Other skills stay untouched.
+- `dotfiles agents` links shared rules (Pi, Claude, Copilot) plus `pr-review`, `pr-respond`, `pr-create`, `security-review`,
+  `writing-docs`, and `essayist`; Pi's `/reload` refreshes them. Other skills stay untouched.
+- `dotfiles pi` installs the pi coding agent globally with pnpm (scripts disabled, 7-day release age);
+  it skips if already installed. `$PNPM_HOME/bin` is on `PATH` from the managed zshrc.
 - Use `dotfiles help` for tasks, `dotfiles doctor` for read-only checks, and
   `dotfiles plugins` if the shell reports missing/stale plugins. `dotfiles nvim-plugins`
   installs the Neovim plugins pinned in `nvim/nvim-pack-lock.json`.

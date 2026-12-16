@@ -101,7 +101,7 @@ fi
         with (self.tools / 'uv-template').open('a') as stream:
             stream.write('mkdir -p "$HOME/.local/bin"\n'
                          'cp "$TEST_TOOLS/python-template" "$HOME/.local/bin/python3"\n')
-        steps = ['agents', 'homebrew', 'pnpm', 'uv', 'editors', 'nvim-plugins', 'shell-plugins',
+        steps = ['agents', 'homebrew', 'pnpm', 'pi', 'uv', 'editors', 'nvim-plugins', 'shell-plugins',
                  'shell', 'macos-defaults', 'ssh-keys', 'git-ssh']
         for step in steps:
             path = scripts / (step + '.sh')
@@ -156,6 +156,7 @@ fi
         text = (REPO / 'bootstrap.sh').read_text()
         self.assertLess(text.index('scripts/prerequisites.sh'), text.index('scripts/homebrew.sh'))
         self.assertLess(text.index('scripts/homebrew.sh'), text.index('scripts/pnpm.sh'))
+        self.assertLess(text.index('scripts/pnpm.sh'), text.index('scripts/pi.sh'))
         self.assertLess(text.index('scripts/homebrew.sh'), text.index('scripts/uv.sh'))
         self.assertNotIn('verify-wezterm', text)
 

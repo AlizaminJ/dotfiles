@@ -35,6 +35,10 @@ echo "=== pnpm supply-chain defaults ==="
 bash "$REPO_ROOT/scripts/pnpm.sh"
 
 echo ""
+echo "=== pi coding agent ==="
+bash "$REPO_ROOT/scripts/pi.sh"
+
+echo ""
 echo "=== uv supply-chain defaults ==="
 bash "$REPO_ROOT/scripts/uv.sh"
 

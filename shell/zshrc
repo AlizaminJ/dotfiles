@@ -21,7 +21,16 @@ for prefix in /opt/homebrew /home/linuxbrew/.linuxbrew /usr/local; do
     break
   fi
 done
-path=("$DOTFILES_SHELL_DIR/../bin" "$HOME/.local/bin" $path)
+# pnpm's global bin dir (pnpm 12) must be on PATH for `pnpm add -g` to work.
+if [[ -z ${PNPM_HOME:-} ]]; then
+  if [[ $OSTYPE == darwin* ]]; then
+    typeset -g PNPM_HOME="$HOME/Library/pnpm"
+  else
+    typeset -g PNPM_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/pnpm"
+  fi
+fi
+export PNPM_HOME
+path=("$DOTFILES_SHELL_DIR/../bin" "$HOME/.local/bin" "$PNPM_HOME/bin" $path)
 typeset -U path fpath
 export PATH
 source "$DOTFILES_SHELL_DIR/nvm.zsh"

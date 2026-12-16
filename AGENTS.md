@@ -27,6 +27,8 @@ Entry point: `bash bootstrap.sh`.
   Cmd/Super+arrow to Home/End (`SUPER`); keep Neovim bindings terminal-independent
   (Shift+arrows, Home/End) so another terminal needs only an equivalent mapping.
   `shell/nvm.zsh` loads Homebrew's nvm lazily and honors `.nvmrc` on both systems.
+- `scripts/pi.sh` — idempotent `pnpm add -g --ignore-scripts` of the pi coding agent; relies on the
+  pnpm release-age defaults from `scripts/pnpm.sh` and never overrides them.
 - `scripts/uv.sh`, `uv/uv.toml` — user uv age/build preferences; does not install uv.
 - `docs/onboarding.md`, `docs/usage.md` — setup, everyday commands, and recovery.
   Safety policy lives in shared rules/skills; installer evidence stays with its code.
@@ -61,7 +63,7 @@ Entry point: `bash bootstrap.sh`.
   Managed zsh adds `bin/` to PATH. Keep tests on an isolated tmux socket.
 - `Brewfile` — package list consumed by `scripts/homebrew.sh`.
 - `agents/AGENTS.md` — minimal shared, tool-neutral rules; `agents/skills/` holds
-  pr-review, pr-respond, security-review, and essayist workflows. Keep this root file repository-specific.
+  pr-review, pr-respond, pr-create, security-review, writing-docs, and essayist workflows. Keep this root file repository-specific.
 - `scripts/agents.sh` — links the shared file at `~/.agents/AGENTS.md` and
   installs Pi, Claude, GitHub Copilot (`~/.copilot/copilot-instructions.md`), and VS Code references. Pi respects
   `PI_CODING_AGENT_DIR`; only its instruction file is managed, never runtime state.

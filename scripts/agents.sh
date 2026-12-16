@@ -12,8 +12,10 @@ PI_DIR="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
 SKILL_FILES=(
   pr-review/SKILL.md
   pr-respond/SKILL.md
+  pr-create/SKILL.md
   security-review/SKILL.md
   essayist/SKILL.md
+  writing-docs/SKILL.md
   essayist/references/writing-guide.md
 )
 
