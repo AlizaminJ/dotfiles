@@ -65,6 +65,15 @@ class ShellTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     @unittest.skipUnless(shutil.which("zsh"), "zsh unavailable")
+    def test_pnpm_global_bin_is_on_path(self):
+        self.setup_shell()
+        result = subprocess.run(["zsh", "-d", "-i", "-c", 'print -r -- "$PNPM_HOME"; print -rl -- $path'],
+                                env=dict(self.env, PNPM_HOME=""), capture_output=True, text=True)
+        home = result.stdout.splitlines()[0]
+        self.assertTrue(home.startswith(str(self.home)), result.stdout)
+        self.assertIn(home + "/bin", result.stdout.splitlines())
+
+    @unittest.skipUnless(shutil.which("zsh"), "zsh unavailable")
     def test_stale_cache_is_not_executed_and_startup_does_not_fetch(self):
         self.setup_shell()
         cache = self.home / ".cache/dotfiles/plugins.zsh"

@@ -22,6 +22,7 @@ usage() {
     '  shell                  Link zsh, Starship, and WezTerm configuration only' \
     '  plugins                Prepare shell plugins with Antidote' \
     '  pnpm                   Apply global pnpm safeguards' \
+    '  pi                     Install the pi coding agent with pnpm (release-age safeguards apply)' \
     '  uv                     Link uv safeguards without installing uv' \
     '  ssh-keys               Create/reuse keys; print public-key clipboard commands' \
     '  git-ssh                Apply workspace Git identities and SSH configuration' \
@@ -57,7 +58,7 @@ case "$COMMAND" in
     RUN=(bash "$REPO_ROOT/scripts/$COMMAND.sh")
     MAX_ARGS=1
     ;;
-  agents|editors|nvim-plugins|shell|pnpm|uv|ssh-keys|git-ssh|macos|homebrew|plugins|linux-terminal)
+  agents|editors|nvim-plugins|shell|pnpm|pi|uv|ssh-keys|git-ssh|macos|homebrew|plugins|linux-terminal)
     SCRIPT="$COMMAND"
     [[ "$COMMAND" != macos ]] || SCRIPT=macos-defaults
     [[ "$COMMAND" != plugins ]] || SCRIPT=shell-plugins
